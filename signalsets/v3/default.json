@@ -9,6 +9,54 @@
     { "hdr": "7E3",                            "type": "battery" }
   ],
   "commands": [
+{ "hdr": "261", "rax": "661", "fcm1": true, "dbg": true, "cmd": {"21": "00"}, "freq": 0.25,
+  "signals": [
+    {"id": "SUZUKI_ABS_FR_VSS",           "path": "Movement",   "fmt": {"bix": 56,  "len": 8,  "max": 255,                                                                        "unit": "kilometersPerHour" }, "name": "Front right wheel speed"},
+    {"id": "SUZUKI_ABS_FL_VSS",           "path": "Movement",   "fmt": {"bix": 64,  "len": 8,  "max": 255,                                                                        "unit": "kilometersPerHour" }, "name": "Front left wheel speed"},
+    {"id": "SUZUKI_ABS_RR_VSS",           "path": "Movement",   "fmt": {"bix": 72,  "len": 8,  "max": 255,                                                                        "unit": "kilometersPerHour" }, "name": "Rear right wheel speed"},
+    {"id": "SUZUKI_ABS_RL_VSS",           "path": "Movement",   "fmt": {"bix": 80,  "len": 8,  "max": 255,                                                                        "unit": "kilometersPerHour" }, "name": "Rear left wheel speed"},
+    {"id": "SUZUKI_ABS_ACCEL_LONG",       "path": "Movement",   "fmt": {"bix": 88,  "len": 8,  "max": 2.53,     "min": -2.56,              "div": 50, "add": -2.56,               "unit": "gravity"           }, "name": "Longitudinal acceleration"},
+    {"id": "SUZUKI_ABS_V",                "path": "Electrical", "fmt": {"bix": 96,  "len": 8,  "max": 20,                      "mul": 4,   "div": 51,                             "unit": "volts"             }, "name": "Supply voltage, brake controller"},
+    {"id": "SUZUKI_ABS_STEER_OFFSET",     "path": "Movement",   "fmt": {"bix": 112, "len": 8,  "max": 63.5,     "min": -64,                "div": 2,  "add": -64,                 "unit": "degrees"           }, "name": "Steering angle offset"},
+    {"id": "SUZUKI_ABS_MASTER_P",         "path": "Brakes",     "fmt": {"bix": 136, "len": 8,  "max": 23500,    "min": -2000,  "mul": 100,            "add": -2000,               "unit": "kilopascal"        }, "name": "Master cylinder pressure indication"},
+    {"id": "SUZUKI_ABS_ACCEL_LAT",        "path": "Movement",   "fmt": {"bix": 144, "len": 8,  "max": 2.53,     "min": -2.56,              "div": 50, "add": -2.56,               "unit": "gravity"           }, "name": "Lateral acceleration"},
+    {"id": "SUZUKI_ABS_RPM",              "path": "Engine",     "fmt": {"bix": 176, "len": 16, "max": 16383.75,                            "div": 4,                              "unit": "rpm"               }, "name": "Engine speed, brake controller",           "suggestedMetric": "engineSpeed"},
+    {"id": "SUZUKI_ABS_STEER_ANGLE",      "path": "Movement",   "fmt": {"bix": 192, "len": 16, "max": 32767,    "min": -32768,                                      "sign": true, "unit": "degrees"           }, "name": "Steering wheel angle estimate"},
+    {"id": "SUZUKI_ABS_REVERSE",          "path": "Brakes",     "fmt": {"bix": 313, "len": 1,  "max": 1,                                                                          "unit": "offon"             }, "name": "Reverse gear selected"},
+    {"id": "SUZUKI_ABS_BRAKE_LIGHT",      "path": "Lights",     "fmt": {"bix": 316, "len": 1,  "max": 1,                                                                          "unit": "offon"             }, "name": "Brake light relay"},
+    {"id": "SUZUKI_ABS_HDC_SW",           "path": "Brakes",     "fmt": {"bix": 317, "len": 1,  "max": 1,                                                                          "unit": "offon"             }, "name": "Hill descent button"},
+    {"id": "SUZUKI_ABS_HILL_HOLD",        "path": "Brakes",     "fmt": {"bix": 318, "len": 1,  "max": 1,                                                                          "unit": "offon"             }, "name": "Hill hold"},
+    {"id": "SUZUKI_ABS_HDC_BRAKE",        "path": "Control",    "fmt": {"bix": 319, "len": 1,  "max": 1,                                                                          "unit": "offon"             }, "name": "Hill descent braking"},
+    {"id": "SUZUKI_ABS_BRAKE_SW",         "path": "Control",    "fmt": {"bix": 327, "len": 1,  "max": 1,                                                                          "unit": "offon"             }, "name": "Brake pedal switch"},
+    {"id": "SUZUKI_ABS_TC_INTERVAL",      "path": "Brakes",     "fmt": {"bix": 332, "len": 1,  "max": 1,                                                                          "unit": "offon"             }, "name": "Extended traction control flag"},
+    {"id": "SUZUKI_ABS_TC_BRAKE",         "path": "Control",    "fmt": {"bix": 333, "len": 1,  "max": 1,                                                                          "unit": "offon"             }, "name": "Traction control braking"},
+    {"id": "SUZUKI_ABS_STEER_OFF_CENTER", "path": "Brakes",     "fmt": {"bix": 337, "len": 1,  "max": 1,                                                                          "unit": "offon"             }, "name": "Steering outside center band"},
+    {"id": "SUZUKI_ABS_ESP_BUTTON",       "path": "Brakes",     "fmt": {"bix": 340, "len": 1,  "max": 1,                                                                          "unit": "offon"             }, "name": "Stability control button pressed"},
+    {"id": "SUZUKI_ABS_ESP_OFF_SW",       "path": "Brakes",     "fmt": {"bix": 342, "len": 1,  "max": 1,                                                                          "unit": "offon"             }, "name": "Stability control disabled by button"},
+    {"id": "SUZUKI_ABS_PUMP",             "path": "Brakes",     "fmt": {"bix": 353, "len": 1,  "max": 1,                                                                          "unit": "offon"             }, "name": "Brake pump motor running"},
+    {"id": "SUZUKI_ABS_CIRCUIT_FL_RR",    "path": "Brakes",     "fmt": {"bix": 358, "len": 1,  "max": 1,                                                                          "unit": "offon"             }, "name": "Front left and rear right circuit closed"},
+    {"id": "SUZUKI_ABS_CIRCUIT_FR_RL",    "path": "Brakes",     "fmt": {"bix": 359, "len": 1,  "max": 1,                                                                          "unit": "offon"             }, "name": "Front right and rear left circuit closed"}
+  ]},
+{ "hdr": "263", "rax": "663", "fcm1": true, "dbg": true, "cmd": {"21": "08"}, "freq": 1,
+  "signals": [
+    {"id": "SUZUKI_EPS_CENTER",      "path": "Movement",   "fmt": {            "len": 16, "max": 32767,   "min": -32768,                           "add": -32768,  "unit": "scalar"            }, "name": "Stored steering center offset code"},
+    {"id": "SUZUKI_EPS_V",           "path": "Electrical", "fmt": {"bix": 56,  "len": 8,  "max": 30,                      "mul": 2,   "div": 17,                   "unit": "volts"             }, "name": "Power steering supply voltage"},
+    {"id": "SUZUKI_EPS_SENSOR_V",    "path": "Electrical", "fmt": {"bix": 64,  "len": 8,  "max": 6.2,                     "mul": 31,  "div": 1275,                 "unit": "volts"             }, "name": "Steering torque sensor supply voltage"},
+    {"id": "SUZUKI_EPS_TQ_MAIN",     "path": "Movement",   "fmt": {"bix": 72,  "len": 8,  "max": 19.431,  "min": -19.584, "mul": 153, "div": 1000, "add": -19.584, "unit": "newtonMeters"      }, "name": "Main steering sensor torque estimate"},
+    {"id": "SUZUKI_EPS_TQ_SUB",      "path": "Movement",   "fmt": {"bix": 80,  "len": 8,  "max": 19.431,  "min": -19.584, "mul": 153, "div": 1000, "add": -19.584, "unit": "newtonMeters"      }, "name": "Secondary steering sensor torque estimate"},
+    {"id": "SUZUKI_EPS_ASSIST_TQ",   "path": "Movement",   "fmt": {"bix": 88,  "len": 8,  "max": 7.77875, "min": -7.84,   "mul": 49,  "div": 800,  "add": -7.84,   "unit": "newtonMeters"      }, "name": "Steering assist control torque estimate"},
+    {"id": "SUZUKI_EPS_MOTOR_I_TGT", "path": "Electrical", "fmt": {"bix": 96,  "len": 8,  "max": 51,                                  "div": 5,                    "unit": "amps"              }, "name": "Steering motor target current"},
+    {"id": "SUZUKI_EPS_MOTOR_I",     "path": "Electrical", "fmt": {"bix": 104, "len": 8,  "max": 51,                                  "div": 5,                    "unit": "amps"              }, "name": "Steering motor measured current"},
+    {"id": "SUZUKI_EPS_VSS",         "path": "Movement",   "fmt": {"bix": 112, "len": 8,  "max": 255,                                                              "unit": "kilometersPerHour" }, "name": "Vehicle speed, power steering",             "suggestedMetric": "speed"}
+  ]},
+{ "hdr": "271", "rax": "671", "fcm1": true, "dbg": true, "cmd": {"21": "08"}, "freq": 5,
+  "signals": [
+    {"id": "SUZUKI_BCM_AAT",     "path": "Climate",    "fmt": {            "len": 8,  "max": 215,      "min": -40,                        "add": -40, "unit": "celsius"           }, "name": "Outside air temperature"},
+    {"id": "SUZUKI_BCM_V",       "path": "Electrical", "fmt": {"bix": 8,   "len": 8,  "max": 19.89,                "mul": 39, "div": 500,             "unit": "volts"             }, "name": "Supply voltage estimate, body controller"},
+    {"id": "SUZUKI_BCM_LIGHT_V", "path": "Lights",     "fmt": {"bix": 32,  "len": 8,  "max": 5,                               "div": 51,              "unit": "volts"             }, "name": "Automatic light sensor voltage"},
+    {"id": "SUZUKI_BCM_VSS",     "path": "Movement",   "fmt": {"bix": 160, "len": 8,  "max": 255,                                                     "unit": "kilometersPerHour" }, "name": "Vehicle speed, body controller",           "suggestedMetric": "speed"},
+    {"id": "SUZUKI_BCM_RPM",     "path": "Engine",     "fmt": {"bix": 168, "len": 16, "max": 16383.75,                        "div": 4,               "unit": "rpm"               }, "name": "Engine speed, body controller",            "suggestedMetric": "engineSpeed"}
+  ]},
 { "hdr": "700", "rax": "708", "dbg": true, "cmd": {"22": "0103"}, "freq": 30,
   "signals": [
     {"id": "SUZUKI_ENG_ODO_RAW", "path": "Trips", "fmt": {"bix": 8, "len": 24, "max": 16777215, "unit": "scalar" }, "name": "Odometer, in the cluster's unit"},
@@ -815,6 +863,46 @@
   "signals": [
     {"id": "SUZUKI_HYBRID_BAT_CURRENT", "path": "Battery", "fmt": {"bix": 32, "len": 16, "max": 6553, "div": 10, "unit": "amps" }, "name": "Hybrid battery current"}
   ]},
+{ "hdr": "747", "rax": "74F", "dbg": true, "cmd": {"22": "5002"}, "freq": 1,
+  "signals": [
+    {"id": "SUZUKI_HVBAT_FAN_1_V2", "path": "Battery", "fmt": {"bix": 8, "len": 8, "max": 127.5, "div": 2, "nullmax": 100.5, "unit": "percent" }, "name": "Hybrid battery fan 1 duty"}
+  ]},
+{ "hdr": "747", "rax": "74F", "fcm1": true, "dbg": true, "cmd": {"22": "5018"}, "freq": 5,
+  "signals": [
+    {"id": "SUZUKI_HVBAT_T_1_V3", "path": "Battery", "fmt": {           "len": 16, "max": 205.99, "min": -50, "div": 256, "add": -50, "unit": "celsius" }, "name": "Hybrid battery temperature 1"},
+    {"id": "SUZUKI_HVBAT_T_2_V3", "path": "Battery", "fmt": {"bix": 16, "len": 16, "max": 205.99, "min": -50, "div": 256, "add": -50, "unit": "celsius" }, "name": "Hybrid battery temperature 2"},
+    {"id": "SUZUKI_HVBAT_T_3_V3", "path": "Battery", "fmt": {"bix": 32, "len": 16, "max": 205.99, "min": -50, "div": 256, "add": -50, "unit": "celsius" }, "name": "Hybrid battery temperature 3"}
+  ]},
+{ "hdr": "747", "rax": "74F", "dbg": true, "cmd": {"22": "5062"}, "freq": 5,
+  "signals": [
+    {"id": "SUZUKI_HVBAT_INLET_T_1", "path": "Battery", "fmt": {           "len": 16, "max": 205.99, "min": -50, "div": 256, "add": -50, "unit": "celsius" }, "name": "Hybrid battery inlet air temperature 1"},
+    {"id": "SUZUKI_HVBAT_INLET_T_2", "path": "Battery", "fmt": {"bix": 16, "len": 16, "max": 205.99, "min": -50, "div": 256, "add": -50, "unit": "celsius" }, "name": "Hybrid battery inlet air temperature 2"}
+  ]},
+{ "hdr": "747", "rax": "74F", "fcm1": true, "dbg": true, "cmd": {"22": "5070"}, "freq": 1,
+  "signals": [
+    {"id": "SUZUKI_HVBAT_BLOCK_1_V_V2", "path": "Battery", "fmt": {           "len": 16, "max": 4.99, "mul": 5, "div": 65536, "unit": "volts" }, "name": "Hybrid battery block 1 average voltage"},
+    {"id": "SUZUKI_HVBAT_BLOCK_2_V_V2", "path": "Battery", "fmt": {"bix": 16, "len": 16, "max": 4.99, "mul": 5, "div": 65536, "unit": "volts" }, "name": "Hybrid battery block 2 average voltage"},
+    {"id": "SUZUKI_HVBAT_BLOCK_3_V_V2", "path": "Battery", "fmt": {"bix": 32, "len": 16, "max": 4.99, "mul": 5, "div": 65536, "unit": "volts" }, "name": "Hybrid battery block 3 average voltage"},
+    {"id": "SUZUKI_HVBAT_BLOCK_4_V_V2", "path": "Battery", "fmt": {"bix": 48, "len": 16, "max": 4.99, "mul": 5, "div": 65536, "unit": "volts" }, "name": "Hybrid battery block 4 average voltage"},
+    {"id": "SUZUKI_HVBAT_BLOCK_5_V_V2", "path": "Battery", "fmt": {"bix": 64, "len": 16, "max": 4.99, "mul": 5, "div": 65536, "unit": "volts" }, "name": "Hybrid battery block 5 average voltage"}
+  ]},
+{ "hdr": "747", "rax": "74F", "dbg": true, "cmd": {"22": "5088"}, "freq": 5,
+  "signals": [
+    {"id": "SUZUKI_HVBAT_HEATER_T_1", "path": "Battery", "fmt": { "len": 8, "max": 205, "min": -50, "add": -50, "unit": "celsius" }, "name": "Battery heater temperature 1"}
+  ]},
+{ "hdr": "747", "rax": "74F", "dbg": true, "cmd": {"22": "50A8"}, "freq": 5,
+  "signals": [
+    {"id": "SUZUKI_HVBAT_HEATER_T_2", "path": "Battery", "fmt": { "len": 8, "max": 205, "min": -50, "add": -50, "unit": "celsius" }, "name": "Battery heater temperature 2"}
+  ]},
+{ "hdr": "747", "rax": "74F", "fcm1": true, "dbg": true, "cmd": {"22": "7A53"}, "freq": 1,
+  "signals": [
+    {"id": "SUZUKI_HVBAT_V_V2_V2", "path": "Battery", "fmt": {"bix": 16, "len": 16, "max": 1023,                   "div": 64,               "unit": "volts" }, "name": "Hybrid battery voltage", "suggestedMetric": "tractionBatteryVoltage"},
+    {"id": "SUZUKI_HVBAT_C_V2_V2", "path": "Battery", "fmt": {"bix": 32, "len": 16, "max": 3276.7, "min": -3276.8, "div": 10, "sign": true, "unit": "amps"  }, "name": "Hybrid battery current"}
+  ]},
+{ "hdr": "747", "rax": "74F", "dbg": true, "cmd": {"22": "7A76"}, "freq": 1,
+  "signals": [
+    {"id": "SUZUKI_HVBAT_SOC_V2_V2", "path": "Battery", "fmt": { "len": 8, "max": 100, "mul": 100, "div": 255, "unit": "percent" }, "name": "Hybrid battery state of charge", "suggestedMetric": "stateOfCharge"}
+  ]},
 { "hdr": "747", "rax": "74F", "dbg": true, "cmd": {"22": "F19A"}, "freq": 5,
   "signals": [
     {"id": "SUZUKI_HYBRID_BAT_V_747", "path": "Battery", "fmt": {"bix": 16, "len": 8, "max": 1020, "mul": 4, "unit": "volts" }, "name": "Hybrid battery voltage"}
@@ -983,6 +1071,17 @@
   "signals": [
     {"id": "SUZUKI_IA_ODO_BCM", "path": "Trips", "fmt": { "len": 24, "max": 16777215, "nullmax": 16777215, "unit": "kilometers" }, "name": "Odometer, stability control module"}
   ]},
+{ "hdr": "772", "rax": "782", "fcm1": true, "dbg": true, "cmd": {"22": "1000"}, "freq": 1,
+  "signals": [
+    {"id": "SUZUKI_4WD_V",           "path": "Electrical", "fmt": {            "len": 8, "max": 25.5, "div": 10, "unit": "volts" }, "name": "Four-wheel drive controller supply voltage"},
+    {"id": "SUZUKI_4WD_VSV2",        "path": "Drivetrain", "fmt": {"bix": 170, "len": 1, "max": 1,               "unit": "offon" }, "name": "Hub lock valve state"},
+    {"id": "SUZUKI_4WD_VSV1",        "path": "Drivetrain", "fmt": {"bix": 171, "len": 1, "max": 1,               "unit": "offon" }, "name": "Hub unlock valve state"},
+    {"id": "SUZUKI_4WD_VAC_SW",      "path": "Drivetrain", "fmt": {"bix": 173, "len": 1, "max": 1,               "unit": "offon" }, "name": "Hub locking vacuum switch"},
+    {"id": "SUZUKI_4WD_LOW",         "path": "Drivetrain", "fmt": {"bix": 174, "len": 1, "max": 1,               "unit": "offon" }, "name": "Low range switch"},
+    {"id": "SUZUKI_4WD_SELECTED",    "path": "Drivetrain", "fmt": {"bix": 175, "len": 1, "max": 1,               "unit": "offon" }, "name": "Four-wheel drive selector switch"},
+    {"id": "SUZUKI_4WD_UNCONFIRMED", "path": "Drivetrain", "fmt": {"bix": 206, "len": 1, "max": 1,               "unit": "offon" }, "name": "Hub lock unconfirmed flag"},
+    {"id": "SUZUKI_4WD_IND",         "path": "Drivetrain", "fmt": {"bix": 207, "len": 1, "max": 1,               "unit": "offon" }, "name": "Four-wheel drive indicator"}
+  ]},
 { "hdr": "780", "rax": "788", "dbg": true, "cmd": {"21": "04"}, "freq": 1,
   "signals": [
     {"id": "SUZUKI_BUCKLE_RS", "path": "Seatbelts", "fmt": {"bix": 24, "len": 8, "max": 255, "unit": "scalar" }, "name": "Buckle switch, right side"},
@@ -991,6 +1090,24 @@
 { "hdr": "793", "rax": "79B", "dbg": true, "cmd": {"22": "D901"}, "freq": 0.25,
   "signals": [
     {"id": "SUZUKI_IA_CC_TGT_DIST", "path": "Cruise control", "fmt": {"bix": 8, "len": 8, "max": 63.75, "div": 4, "unit": "meters" }, "name": "Distance from bumper to target"}
+  ]},
+{ "hdr": "798", "rax": "7A8", "fcm1": true, "dbg": true, "cmd": {"21": "00"}, "freq": 15,
+  "signals": [
+    {"id": "SUZUKI_TPMS_V",        "path": "Electrical", "fmt": {            "len": 8,  "max": 25.5,             "div": 10,              "unit": "volts"             }, "name": "Tire monitoring supply voltage"},
+    {"id": "SUZUKI_TPMS_1_POS",    "path": "Tires",      "fmt": {"bix": 112, "len": 5,  "max": 31,                                       "unit": "scalar"            }, "name": "Sensor record 1 learned position code"},
+    {"id": "SUZUKI_TPMS_1_T",      "path": "Tires",      "fmt": {"bix": 120, "len": 8,  "max": 205,  "min": -50,             "add": -50, "unit": "celsius"           }, "name": "Sensor record 1 air temperature"},
+    {"id": "SUZUKI_TPMS_1_P",      "path": "Tires",      "fmt": {"bix": 128, "len": 8,  "max": 51,               "div": 5,               "unit": "psi"               }, "name": "Sensor record 1 pressure"},
+    {"id": "SUZUKI_TPMS_2_POS",    "path": "Tires",      "fmt": {"bix": 192, "len": 5,  "max": 31,                                       "unit": "scalar"            }, "name": "Sensor record 2 learned position code"},
+    {"id": "SUZUKI_TPMS_2_T",      "path": "Tires",      "fmt": {"bix": 200, "len": 8,  "max": 205,  "min": -50,             "add": -50, "unit": "celsius"           }, "name": "Sensor record 2 air temperature"},
+    {"id": "SUZUKI_TPMS_2_P",      "path": "Tires",      "fmt": {"bix": 208, "len": 8,  "max": 51,               "div": 5,               "unit": "psi"               }, "name": "Sensor record 2 pressure"},
+    {"id": "SUZUKI_TPMS_3_POS",    "path": "Tires",      "fmt": {"bix": 272, "len": 5,  "max": 31,                                       "unit": "scalar"            }, "name": "Sensor record 3 learned position code"},
+    {"id": "SUZUKI_TPMS_3_T",      "path": "Tires",      "fmt": {"bix": 280, "len": 8,  "max": 205,  "min": -50,             "add": -50, "unit": "celsius"           }, "name": "Sensor record 3 air temperature"},
+    {"id": "SUZUKI_TPMS_3_P",      "path": "Tires",      "fmt": {"bix": 288, "len": 8,  "max": 51,               "div": 5,               "unit": "psi"               }, "name": "Sensor record 3 pressure"},
+    {"id": "SUZUKI_TPMS_4_POS",    "path": "Tires",      "fmt": {"bix": 352, "len": 5,  "max": 31,                                       "unit": "scalar"            }, "name": "Sensor record 4 learned position code"},
+    {"id": "SUZUKI_TPMS_4_T",      "path": "Tires",      "fmt": {"bix": 360, "len": 8,  "max": 205,  "min": -50,             "add": -50, "unit": "celsius"           }, "name": "Sensor record 4 air temperature"},
+    {"id": "SUZUKI_TPMS_4_P",      "path": "Tires",      "fmt": {"bix": 368, "len": 8,  "max": 51,               "div": 5,               "unit": "psi"               }, "name": "Sensor record 4 pressure"},
+    {"id": "SUZUKI_TPMS_VSS",      "path": "Movement",   "fmt": {"bix": 640, "len": 16, "max": 511,              "div": 128,             "unit": "kilometersPerHour" }, "name": "Vehicle speed, tire monitor",           "suggestedMetric": "speed"},
+    {"id": "SUZUKI_TPMS_LOW_LAMP", "path": "Tires",      "fmt": {"bix": 720, "len": 1,  "max": 1,                                        "unit": "offon"             }, "name": "Low tire pressure lamp"}
   ]},
 { "hdr": "7A2", "tmo": "64", "fcm1": true, "dbg": true, "cmd": {"22": "1135"}, "freq": 1,
   "signals": [
@@ -1509,6 +1626,10 @@
   "signals": [
     {"id": "SUZUKI_REVERSE_BEEP", "path": "Seatbelts", "fmt": {"bix": 1, "len": 1, "max": 1, "unit": "onoff" }, "name": "Reverse beep"}
   ]},
+{ "hdr": "7C0", "rax": "7C8", "dbg": true, "cmd": {"21": "E0"}, "freq": 1,
+  "signals": [
+    {"id": "SUZUKI_FUEL_VOL_V2", "path": "Fuel", "fmt": { "len": 8, "max": 127.5, "div": 2, "unit": "liters" }, "name": "Fuel remaining", "suggestedMetric": "fuelTankLevel"}
+  ]},
 { "hdr": "7C0", "rax": "7C8", "dbg": true, "cmd": {"22": "1021"}, "freq": 5,
   "signals": [
     {"id": "SUZUKI_BATTERY_VOLTAGE_7C0", "path": "Electrical", "fmt": { "len": 8, "max": 20, "div": 10, "nullmin": 0, "unit": "volts" }, "name": "B+ battery voltage", "suggestedMetric": "starterBatteryVoltage"},
@@ -1518,6 +1639,10 @@
   "signals": [
     {"id": "SUZUKI_FUEL_LEVEL", "path": "Fuel", "fmt": { "len": 16, "max": 655.35, "div": 100, "nullmax": 655.35, "unit": "liters" }, "name": "Fuel level",     "suggestedMetric": "fuelTankLevel"},
     {"id": "SUZUKI_FLV",        "path": "Fuel", "fmt": { "len": 16, "max": 655,    "div": 100, "nullmax": 655,    "unit": "liters" }, "name": "Fuel remaining", "suggestedMetric": "fuelTankLevel"}
+  ]},
+{ "hdr": "7C0", "rax": "7C8", "dbg": true, "cmd": {"22": "1082"}, "freq": 1,
+  "signals": [
+    {"id": "SUZUKI_FUEL_VOL", "path": "Fuel", "fmt": { "len": 16, "max": 655.35, "div": 100, "nullmax": 655.35, "unit": "liters" }, "name": "Fuel remaining", "suggestedMetric": "fuelTankLevel"}
   ]},
 { "hdr": "7C4", "dbg": true, "cmd": {"21": "43"}, "freq": 1,
   "signals": [
@@ -1582,6 +1707,10 @@
   "signals": [
     {"id": "SUZUKI_REGULATOR_P", "path": "Engine", "fmt": { "len": 8, "max": 3294, "min": -456.68, "mul": 375105, "div": 25500, "add": -456.68, "unit": "kilopascal" }, "name": "Regulator pressure"}
   ]},
+{ "hdr": "7C4", "rax": "7CC", "dbg": true, "cmd": {"21": "A0"}, "freq": 5,
+  "signals": [
+    {"id": "SUZUKI_CABIN_T_V2_V2", "path": "Climate", "fmt": { "len": 8, "max": 57.25, "min": -6.5, "div": 4, "add": -6.5, "unit": "celsius" }, "name": "Cabin temperature"}
+  ]},
 { "hdr": "7C4", "rax": "7CC", "dbg": true, "cmd": {"21": "AF"}, "freq": 5,
   "signals": [
     {"id": "SUZUKI_GLASS_T", "path": "Engine", "fmt": { "len": 16, "max": 621, "min": -557, "mul": 9, "div": 500, "add": -557.8, "unit": "fahrenheit" }, "name": "Glass temperature"}
@@ -1589,6 +1718,10 @@
 { "hdr": "7C4", "rax": "7CC", "dbg": true, "cmd": {"21": "B1"}, "freq": 1,
   "signals": [
     {"id": "SUZUKI_GLASS_HUMIDITY", "path": "Engine", "fmt": { "len": 16, "max": 100, "mul": 20, "div": 13107, "unit": "percent" }, "name": "Glass humidity"}
+  ]},
+{ "hdr": "7C4", "rax": "7CC", "dbg": true, "cmd": {"21": "EB"}, "freq": 5,
+  "signals": [
+    {"id": "SUZUKI_GLASS_T_V2", "path": "Climate", "fmt": { "len": 16, "max": 327.67, "min": -327.68, "div": 100, "add": -327.68, "unit": "celsius" }, "name": "Glass temperature"}
   ]},
 { "hdr": "7C4", "rax": "7CC", "fcm1": true, "dbg": true, "cmd": {"22": "1001"}, "freq": 10,
   "signals": [
@@ -1632,8 +1765,9 @@
   "signals": [
     {"id": "SUZUKI_AUX_BAT_V", "path": "Battery", "fmt": { "len": 16, "max": 79.95, "mul": 61, "div": 50000, "unit": "volts" }, "name": "Auxiliary battery voltage"}
   ]},
-{ "hdr": "7D2", "rax": "7DA", "fcm1": true, "dbg": true, "cmd": {"22": "1004"}, "freq": 5,
+{ "hdr": "7D2", "rax": "7DA", "dbg": true, "cmd": {"22": "1004"}, "freq": 5,
   "signals": [
+    {"id": "SUZUKI_TRANSAXLE_OIL_T_V2", "path": "Transmission", "fmt": {"bix": 16, "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Transaxle oil temperature", "suggestedMetric": "transmissionFluidTemperature"},
     {"id": "SUZUKI_DRIVE_MODE", "path": "Drivetrain", "name": "Drive mode", "suggestedMetric": "driveMode", "fmt": {"len": 8, "map": {
           "0":  { "description": "Normal",    "value": "NORMAL" },
           "1":  { "description": "Power",     "value": "POWER" },
@@ -1714,6 +1848,10 @@
         }}
     }
   ]},
+{ "hdr": "7D2", "rax": "7DA", "dbg": true, "cmd": {"22": "1093"}, "freq": 5,
+  "signals": [
+    {"id": "SUZUKI_MOTOR_INVRT_COOLANT_T", "path": "Engine", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Motor inverter coolant temperature"}
+  ]},
 { "hdr": "7D2", "rax": "7DA", "dbg": true, "cmd": {"22": "10A1"}, "freq": 0.25,
   "signals": [
     {"id": "SUZUKI_RPM_V4", "path": "Engine", "fmt": {           "len": 16, "max": 32767, "min": -32768,           "add": -32768, "unit": "rpm"          }, "name": "Motor RPM"},
@@ -1750,6 +1888,11 @@
     {"id": "SUZUKI_GEN_INVERTER_T_AFTER_ON", "path": "Engine", "fmt": {"bix": 8,  "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Generator inverter temperature after ignition on"},
     {"id": "SUZUKI_MAX_GEN_INVERTER_T",      "path": "Engine", "fmt": {"bix": 16, "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Maximum generator inverter temperature"}
   ]},
+{ "hdr": "7D2", "rax": "7DA", "dbg": true, "cmd": {"22": "10AB"}, "freq": 5,
+  "signals": [
+    {"id": "SUZUKI_BOOST_CONV_T_HI_V2", "path": "Engine", "fmt": {          "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Boost converter temperature, upper"},
+    {"id": "SUZUKI_BOOST_CONV_T_LO_V2", "path": "Engine", "fmt": {"bix": 8, "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Boost converter temperature, lower"}
+  ]},
 { "hdr": "7D2", "rax": "7DA", "dbg": true, "cmd": {"22": "10B0"}, "freq": 1,
   "signals": [
     {"id": "SUZUKI_VL_V_BEFORE_BOOSTING", "path": "Battery", "fmt": {           "len": 16, "max": 32767, "div": 2, "unit": "volts" }, "name": "Boost converter voltage before boosting"},
@@ -1758,6 +1901,18 @@
 { "hdr": "7D2", "rax": "7DA", "dbg": true, "cmd": {"22": "10B2"}, "freq": 1,
   "signals": [
     {"id": "SUZUKI_INVRT_COOLANT_T", "path": "Engine", "fmt": { "len": 8, "max": 100, "add": -40, "unit": "celsius" }, "name": "Inverter coolant temperature"}
+  ]},
+{ "hdr": "7D2", "rax": "7DA", "dbg": true, "cmd": {"22": "10C1"}, "freq": 5,
+  "signals": [
+    {"id": "SUZUKI_GEN_INVERTER_T_V2", "path": "Engine", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Generator inverter temperature"}
+  ]},
+{ "hdr": "7D2", "rax": "7DA", "dbg": true, "cmd": {"22": "10CE"}, "freq": 1,
+  "signals": [
+    {"id": "SUZUKI_AC_PWR_RAW", "path": "Climate", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Air conditioning power index"}
+  ]},
+{ "hdr": "7D2", "rax": "7DA", "fcm1": true, "dbg": true, "cmd": {"22": "10D2"}, "freq": 5,
+  "signals": [
+    {"id": "SUZUKI_GEN_T", "path": "Engine", "fmt": {"bix": 16, "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Generator temperature"}
   ]},
 { "hdr": "7D2", "rax": "7DA", "dbg": true, "cmd": {"22": "1112"}, "freq": 1,
   "signals": [
@@ -1862,20 +2017,55 @@
     {"id": "SUZUKI_ODO_1FA6",  "path": "Trips", "fmt": { "len": 32, "max": 429496729.5, "div": 10, "unit": "kilometers" }, "name": "Odometer",         "suggestedMetric": "odometer"},
     {"id": "SUZUKI_DIST_1FA6", "path": "Trips", "fmt": { "len": 32, "max": 429496729.5, "div": 10, "unit": "kilometers" }, "name": "Distance counter"}
   ]},
+{ "hdr": "7D2", "rax": "7DA", "dbg": true, "cmd": {"22": "38BF"}, "freq": 1,
+  "signals": [
+    {"id": "SUZUKI_AUX_BAT_I", "path": "Battery", "fmt": { "len": 16, "max": 124.99, "min": -125, "mul": 125, "div": 32768, "add": -125, "unit": "amps" }, "name": "Auxiliary battery current"}
+  ]},
+{ "hdr": "7D2", "rax": "7DA", "dbg": true, "cmd": {"22": "38D5"}, "freq": 5,
+  "signals": [
+    {"id": "SUZUKI_AUX_BAT_T", "path": "Battery", "fmt": { "len": 16, "max": 615.35, "min": -40, "div": 100, "add": -40, "unit": "celsius" }, "name": "Auxiliary battery temperature"}
+  ]},
+{ "hdr": "7D2", "rax": "7DA", "dbg": true, "cmd": {"22": "5002"}, "freq": 1,
+  "signals": [
+    {"id": "SUZUKI_HVBAT_FAN_1", "path": "Battery", "fmt": {"bix": 8, "len": 8, "max": 127.5, "div": 2, "nullmax": 100.5, "unit": "percent" }, "name": "Hybrid battery fan 1 duty"}
+  ]},
+{ "hdr": "7D2", "rax": "7DA", "fcm1": true, "dbg": true, "cmd": {"22": "5018"}, "freq": 5,
+  "signals": [
+    {"id": "SUZUKI_HVBAT_T_1_V2", "path": "Battery", "fmt": {           "len": 16, "max": 205.99, "min": -50, "div": 256, "add": -50, "unit": "celsius" }, "name": "Hybrid battery temperature 1"},
+    {"id": "SUZUKI_HVBAT_T_2_V2", "path": "Battery", "fmt": {"bix": 16, "len": 16, "max": 205.99, "min": -50, "div": 256, "add": -50, "unit": "celsius" }, "name": "Hybrid battery temperature 2"},
+    {"id": "SUZUKI_HVBAT_T_3_V2", "path": "Battery", "fmt": {"bix": 32, "len": 16, "max": 205.99, "min": -50, "div": 256, "add": -50, "unit": "celsius" }, "name": "Hybrid battery temperature 3"}
+  ]},
+{ "hdr": "7D2", "rax": "7DA", "dbg": true, "cmd": {"22": "50C2"}, "freq": 5,
+  "signals": [
+    {"id": "SUZUKI_HVBAT_MIN_T_V2", "path": "Battery", "fmt": { "len": 16, "max": 205.99, "min": -50, "div": 256, "add": -50, "unit": "celsius" }, "name": "Hybrid battery temperature, minimum"}
+  ]},
+{ "hdr": "7D2", "rax": "7DA", "dbg": true, "cmd": {"22": "50E0"}, "freq": 5,
+  "signals": [
+    {"id": "SUZUKI_HVBAT_MAX_T_V2", "path": "Battery", "fmt": { "len": 16, "max": 205.99, "min": -50, "div": 256, "add": -50, "unit": "celsius" }, "name": "Hybrid battery temperature, maximum"}
+  ]},
+{ "hdr": "7D2", "rax": "7DA", "fcm1": true, "dbg": true, "cmd": {"22": "7A53"}, "freq": 1,
+  "signals": [
+    {"id": "SUZUKI_HVBAT_V_V2", "path": "Battery", "fmt": {"bix": 16, "len": 16, "max": 1023,                   "div": 64,               "unit": "volts" }, "name": "Hybrid battery voltage", "suggestedMetric": "tractionBatteryVoltage"},
+    {"id": "SUZUKI_HVBAT_C_V2", "path": "Battery", "fmt": {"bix": 32, "len": 16, "max": 3276.7, "min": -3276.8, "div": 10, "sign": true, "unit": "amps"  }, "name": "Hybrid battery current"}
+  ]},
+{ "hdr": "7D2", "rax": "7DA", "dbg": true, "cmd": {"22": "7A76"}, "freq": 1,
+  "signals": [
+    {"id": "SUZUKI_HVBAT_SOC_V2", "path": "Battery", "fmt": { "len": 8, "max": 100, "mul": 100, "div": 255, "unit": "percent" }, "name": "Hybrid battery state of charge", "suggestedMetric": "stateOfCharge"}
+  ]},
 { "hdr": "7D2", "rax": "7DA", "dbg": true, "cmd": {"22": "F19A"}, "freq": 5,
   "signals": [
     {"id": "SUZUKI_HYBRID_BAT_V", "path": "Battery", "fmt": {"bix": 16, "len": 8, "max": 1020, "mul": 4, "unit": "volts" }, "name": "Hybrid battery voltage"}
   ]},
 { "hdr": "7DF", "dbg": true, "cmd": {"21": "00"}, "freq": 1,
   "signals": [
-    {"id": "SUZUKI_ELOAD_CALC",       "path": "Engine",   "fmt": {"bix": 104, "len": 8,  "max": 255,   "unit": "percent"           }, "name": "Calculated engine load",            "suggestedMetric": "engineLoad"},
-    {"id": "SUZUKI_ECT",              "path": "Engine",   "fmt": {"bix": 112, "len": 8,  "max": 255,   "unit": "celsius"           }, "name": "Engine coolant temperature",        "suggestedMetric": "engineCoolantTemperature"},
+    {"id": "SUZUKI_ELOAD_CALC_V2",    "path": "Engine",   "fmt": {"bix": 104, "len": 8,  "max": 255,   "unit": "percent"           }, "name": "Calculated engine load",            "suggestedMetric": "engineLoad"},
+    {"id": "SUZUKI_ECT_V2",           "path": "Engine",   "fmt": {"bix": 112, "len": 8,  "max": 255,   "unit": "celsius"           }, "name": "Engine coolant temperature",        "suggestedMetric": "engineCoolantTemperature"},
     {"id": "SUZUKI_STFT_B1",          "path": "Fuel",     "fmt": {"bix": 120, "len": 8,  "max": 255,   "unit": "percent"           }, "name": "Short term fuel trim, bank 1",      "suggestedMetric": "shortTermFuelTrim"},
     {"id": "SUZUKI_LTFT_B1",          "path": "Fuel",     "fmt": {"bix": 128, "len": 8,  "max": 255,   "unit": "percent"           }, "name": "Long term fuel trim, bank 1"},
     {"id": "SUZUKI_STFT_B2",          "path": "Fuel",     "fmt": {"bix": 136, "len": 8,  "max": 255,   "unit": "percent"           }, "name": "Short term fuel trim, bank 2",      "suggestedMetric": "shortTermFuelTrim"},
     {"id": "SUZUKI_LTFT_B2",          "path": "Fuel",     "fmt": {"bix": 144, "len": 8,  "max": 255,   "unit": "percent"           }, "name": "Long term fuel trim, bank 2"},
-    {"id": "SUZUKI_IMAP",             "path": "Engine",   "fmt": {"bix": 152, "len": 8,  "max": 255,   "unit": "kilopascal"        }, "name": "Intake manifold absolute pressure", "suggestedMetric": "absoluteBoostPressure"},
-    {"id": "SUZUKI_RPM_V2",           "path": "Movement", "fmt": {"bix": 160, "len": 16, "max": 65535, "unit": "rpm"               }, "name": "Engine RPM",                        "suggestedMetric": "engineSpeed"},
+    {"id": "SUZUKI_IMAP_V2",          "path": "Engine",   "fmt": {"bix": 152, "len": 8,  "max": 255,   "unit": "kilopascal"        }, "name": "Intake manifold absolute pressure", "suggestedMetric": "absoluteBoostPressure"},
+    {"id": "SUZUKI_RPM_V3",           "path": "Movement", "fmt": {"bix": 160, "len": 16, "max": 65535, "unit": "rpm"               }, "name": "Engine RPM",                        "suggestedMetric": "engineSpeed"},
     {"id": "SUZUKI_VEHICLE_SPEED",    "path": "Movement", "fmt": {"bix": 176, "len": 8,  "max": 255,   "unit": "kilometersPerHour" }, "name": "Vehicle speed",                     "suggestedMetric": "speed"},
     {"id": "SUZUKI_TIMING_ADVANCE",   "path": "Engine",   "fmt": {"bix": 184, "len": 8,  "max": 255,   "unit": "degrees"           }, "name": "Timing advance"},
     {"id": "SUZUKI_INTAKE_AIR_T",     "path": "Engine",   "fmt": {"bix": 192, "len": 8,  "max": 255,   "unit": "celsius"           }, "name": "Intake air temperature",            "suggestedMetric": "intakeAirTemperature"},
@@ -1889,42 +2079,43 @@
     {"id": "SUZUKI_THROTTLE_V",       "path": "Battery",  "fmt": {"bix": 288, "len": 8,  "max": 255,   "unit": "volts"             }, "name": "Throttle position sensor voltage"},
     {"id": "SUZUKI_FIT_B1",           "path": "Fuel",     "fmt": {"bix": 296, "len": 16, "max": 65535, "unit": "milliseconds"      }, "name": "Fuel injection timing bank 1"},
     {"id": "SUZUKI_FIT_B2",           "path": "Fuel",     "fmt": {"bix": 312, "len": 16, "max": 65535, "unit": "milliseconds"      }, "name": "Fuel injection timing bank 2"},
-    {"id": "SUZUKI_BARO_V2",          "path": "Engine",   "fmt": {"bix": 328, "len": 8,  "max": 255,   "unit": "kilopascal"        }, "name": "Barometric pressure",               "suggestedMetric": "barometricPressure"},
+    {"id": "SUZUKI_BARO_V3",          "path": "Engine",   "fmt": {"bix": 328, "len": 8,  "max": 255,   "unit": "kilopascal"        }, "name": "Barometric pressure",               "suggestedMetric": "barometricPressure"},
     {"id": "SUZUKI_TFT",              "path": "Fuel",     "fmt": {"bix": 384, "len": 8,  "max": 255,   "unit": "percent"           }, "name": "Total fuel trim"},
     {"id": "SUZUKI_CONTROL_MODULE_V", "path": "Battery",  "fmt": {"bix": 392, "len": 8,  "max": 255,   "unit": "volts"             }, "name": "Control module voltage",            "suggestedMetric": "starterBatteryVoltage"},
-    {"id": "SUZUKI_FLI",              "path": "Fuel",     "fmt": {"bix": 416, "len": 8,  "max": 255,   "unit": "percent"           }, "name": "Fuel level",                        "suggestedMetric": "fuelTankLevel"}
+    {"id": "SUZUKI_FLI_V2",           "path": "Fuel",     "fmt": {"bix": 416, "len": 8,  "max": 255,   "unit": "percent"           }, "name": "Fuel level",                        "suggestedMetric": "fuelTankLevel"}
   ]},
-{ "hdr": "7E0", "rax": "7E8", "fcm1": true, "dbg": true, "cmd": {"21": "00"}, "freq": 0.25,
+{ "hdr": "7E0", "rax": "7E8", "fcm1": true, "dbg": true, "cmd": {"21": "00"}, "freq": 1,
   "signals": [
-    {"id": "SUZUKI_STFT",          "path": "Engine",     "fmt": {"bix": 136, "len": 8,  "max": 99.21875, "min": -100,   "mul": 25,  "div": 32,   "add": -100,                                   "unit": "percent"           }, "name": "Short term fuel trim",                  "suggestedMetric": "shortTermFuelTrim"},
-    {"id": "SUZUKI_LTFT",          "path": "Engine",     "fmt": {"bix": 144, "len": 8,  "max": 99.21875, "min": -100,   "mul": 25,  "div": 32,   "add": -100,                                   "unit": "percent"           }, "name": "Long term fuel trim"},
-    {"id": "SUZUKI_TOTAL_FT",      "path": "Engine",     "fmt": {"bix": 168, "len": 8,  "max": 99.21875, "min": -100,   "mul": 25,  "div": 32,   "add": -100,                                   "unit": "percent"           }, "name": "Total fuel trim",                       "description": "Combined correction calculated from short-term and long-term fuel trim."},
-    {"id": "SUZUKI_INJ_PW",        "path": "Engine",     "fmt": {"bix": 184, "len": 16, "max": 65.535,                              "div": 1000,                                                "unit": "milliseconds"      }, "name": "Injector pulse width"},
-    {"id": "SUZUKI_IGN_ADV_TGT",   "path": "Engine",     "fmt": {"bix": 216, "len": 8,  "max": 63.5,     "min": -64,                "div": 2,    "add": -64,                                    "unit": "degrees"           }, "name": "Desired ignition timing advance",       "description": "Desired ignition timing advance in degrees before top dead center."},
-    {"id": "SUZUKI_ELOAD_CALC_V2", "path": "Engine",     "fmt": {"bix": 272, "len": 8,  "max": 100,                     "mul": 20,  "div": 51,                                                  "unit": "percent"           }, "name": "Calculated engine load",                "suggestedMetric": "engineLoad"},
-    {"id": "SUZUKI_RPM_V3",        "path": "Movement",   "fmt": {"bix": 280, "len": 16, "max": 16383.75,                            "div": 4,                                                   "unit": "rpm"               }, "name": "Engine speed",                          "suggestedMetric": "engineSpeed"},
-    {"id": "SUZUKI_IDLE_RPM_TGT",  "path": "Engine",     "fmt": {"bix": 296, "len": 8,  "max": 2000,                    "mul": 400, "div": 51,                                                  "unit": "rpm"               }, "name": "Target idle speed"},
-    {"id": "SUZUKI_VSS",           "path": "Movement",   "fmt": {"bix": 320, "len": 8,  "max": 255,                                                                                             "unit": "kilometersPerHour" }, "name": "Vehicle speed",                         "suggestedMetric": "speed"},
-    {"id": "SUZUKI_IMAP_V2",       "path": "Engine",     "fmt": {"bix": 328, "len": 8,  "max": 255,                                                                                             "unit": "kilopascal"        }, "name": "Manifold absolute pressure",            "suggestedMetric": "absoluteBoostPressure"},
-    {"id": "SUZUKI_ECT_V2",        "path": "Engine",     "fmt": {"bix": 336, "len": 8,  "max": 215,      "min": -40,                             "add": -40,                                    "unit": "celsius"           }, "name": "Engine coolant temperature",            "suggestedMetric": "engineCoolantTemperature"},
-    {"id": "SUZUKI_IAT_V2",        "path": "Engine",     "fmt": {"bix": 344, "len": 8,  "max": 215,      "min": -40,                             "add": -40,                                    "unit": "celsius"           }, "name": "Intake air temperature",                "suggestedMetric": "intakeAirTemperature"},
-    {"id": "SUZUKI_BARO_V3",       "path": "Engine",     "fmt": {"bix": 352, "len": 8,  "max": 255,                                                                                             "unit": "kilopascal"        }, "name": "Barometric pressure",                   "suggestedMetric": "barometricPressure"},
-    {"id": "SUZUKI_EVAP_DUTY",     "path": "Emissions",  "fmt": {"bix": 360, "len": 8,  "max": 100,                     "mul": 20,  "div": 51,                                                  "unit": "percent"           }, "name": "Evaporative purge duty cycle"},
-    {"id": "SUZUKI_VVT_DEV",       "path": "Engine",     "fmt": {"bix": 392, "len": 8,  "max": 44.82,    "min": -45.18, "mul": 6,   "div": 17,   "add": -45.18,                                 "unit": "degrees"           }, "name": "Variable valve timing angle deviation", "description": "Target valve timing advance minus actual valve timing advance, in crankshaft degrees."},
-    {"id": "SUZUKI_IAC_THR",       "path": "Engine",     "fmt": {"bix": 464, "len": 8,  "max": 100,                     "mul": 20,  "div": 51,                                                  "unit": "percent"           }, "name": "Idle air control throttle opening",     "description": "Throttle opening used for idle air control; 100% represents maximum idle airflow."},
-    {"id": "SUZUKI_THR_1_V",       "path": "Engine",     "fmt": {"bix": 472, "len": 8,  "max": 5,                                   "div": 51,                                                  "unit": "volts"             }, "name": "Throttle position sensor 1 voltage"},
-    {"id": "SUZUKI_THR_2_V",       "path": "Engine",     "fmt": {"bix": 480, "len": 8,  "max": 5,                                   "div": 51,                                                  "unit": "volts"             }, "name": "Throttle position sensor 2 voltage"},
-    {"id": "SUZUKI_ACCEL_1_V",     "path": "Engine",     "fmt": {"bix": 488, "len": 8,  "max": 5,                                   "div": 51,                                                  "unit": "volts"             }, "name": "Accelerator pedal sensor 1 voltage"},
-    {"id": "SUZUKI_ACCEL_2_V",     "path": "Engine",     "fmt": {"bix": 496, "len": 8,  "max": 5,                                   "div": 51,                                                  "unit": "volts"             }, "name": "Accelerator pedal sensor 2 voltage"},
-    {"id": "SUZUKI_ACCEL_POS",     "path": "Engine",     "fmt": {"bix": 504, "len": 8,  "max": 100,                     "mul": 20,  "div": 51,                                                  "unit": "percent"           }, "name": "Accelerator pedal position"},
-    {"id": "SUZUKI_THR_POS",       "path": "Engine",     "fmt": {"bix": 512, "len": 8,  "max": 100,                     "mul": 20,  "div": 51,                                                  "unit": "percent"           }, "name": "Throttle position",                     "suggestedMetric": "throttlePosition"},
-    {"id": "SUZUKI_THR_TGT",       "path": "Engine",     "fmt": {"bix": 520, "len": 8,  "max": 100,                     "mul": 20,  "div": 51,                                                  "unit": "percent"           }, "name": "Target throttle position"},
-    {"id": "SUZUKI_O2S11_V",       "path": "Emissions",  "fmt": {"bix": 592, "len": 8,  "max": 1.275,                               "div": 200,                                                 "unit": "volts"             }, "name": "Oxygen sensor bank 1 sensor 1 voltage"},
-    {"id": "SUZUKI_O2S12_V",       "path": "Emissions",  "fmt": {"bix": 600, "len": 8,  "max": 1.275,                               "div": 200,                                                 "unit": "volts"             }, "name": "Oxygen sensor bank 1 sensor 2 voltage"},
-    {"id": "SUZUKI_BATT_V",        "path": "Battery",    "fmt": {"bix": 776, "len": 16, "max": 65.535,                              "div": 1000,                                                "unit": "volts"             }, "name": "Battery voltage",                       "suggestedMetric": "starterBatteryVoltage"},
-    {"id": "SUZUKI_FLI_V2",        "path": "Fuel",       "fmt": {"bix": 792, "len": 8,  "max": 100,                     "mul": 20,  "div": 51,                                  "nullmax": 100, "unit": "percent"           }, "name": "Fuel tank level",                       "suggestedMetric": "fuelTankLevel",                                                                                               "description": "Approximate fuel level relative to the sensor range; a physically full tank need not correspond to 100%. The ECM also uses raw 255 as a fallback code."},
-    {"id": "SUZUKI_AC_P",          "path": "Climate",    "fmt": {"bix": 800, "len": 8,  "max": 8200,     "min": -40,    "mul": 40,               "add": -2000,  "nullmin": -40,                 "unit": "kilopascal"        }, "name": "A/C refrigerant absolute pressure",     "description": "Absolute refrigerant pressure calculated by the ECM. Raw codes below 50 are outside the pressure signal domain."},
-    {"id": "SUZUKI_GEN_V_TGT",     "path": "Electrical", "fmt": {"bix": 960, "len": 8,  "max": 25.5,                                "div": 10,                                                  "unit": "volts"             }, "name": "Commanded generator regulated voltage", "description": "ECM-commanded generator regulated voltage."},
+    {"id": "SUZUKI_STFT",         "path": "Engine",     "fmt": {"bix": 136, "len": 8,  "max": 99.21875, "min": -100,   "mul": 25,  "div": 32,   "add": -100,                                   "unit": "percent"           }, "name": "Short term fuel trim",                  "suggestedMetric": "shortTermFuelTrim"},
+    {"id": "SUZUKI_LTFT",         "path": "Engine",     "fmt": {"bix": 144, "len": 8,  "max": 99.21875, "min": -100,   "mul": 25,  "div": 32,   "add": -100,                                   "unit": "percent"           }, "name": "Long term fuel trim"},
+    {"id": "SUZUKI_ECM_TOTAL_FT", "path": "Fuel",       "fmt": {"bix": 168, "len": 8,  "max": 99.21875, "min": -100,   "mul": 25,  "div": 32,   "add": -100,                                   "unit": "percent"           }, "name": "Total fuel trim"},
+    {"id": "SUZUKI_ECM_INJ_TIME", "path": "Fuel",       "fmt": {"bix": 184, "len": 16, "max": 65.535,                              "div": 1000,                                                "unit": "milliseconds"      }, "name": "Injection duration"},
+    {"id": "SUZUKI_IGN_ADV_TGT",  "path": "Engine",     "fmt": {"bix": 216, "len": 8,  "max": 63.5,     "min": -64,                "div": 2,    "add": -64,                                    "unit": "degrees"           }, "name": "Desired ignition timing advance",       "description": "Desired ignition timing advance in degrees before top dead center."},
+    {"id": "SUZUKI_ELOAD_CALC",   "path": "Engine",     "fmt": {"bix": 272, "len": 8,  "max": 100,                     "mul": 20,  "div": 51,                                                  "unit": "percent"           }, "name": "Calculated engine load",                "suggestedMetric": "engineLoad"},
+    {"id": "SUZUKI_RPM_V2",       "path": "Movement",   "fmt": {"bix": 280, "len": 16, "max": 16383.75,                            "div": 4,                                                   "unit": "rpm"               }, "name": "Engine speed",                          "suggestedMetric": "engineSpeed"},
+    {"id": "SUZUKI_IDLE_RPM_TGT", "path": "Engine",     "fmt": {"bix": 296, "len": 8,  "max": 2000,                    "mul": 400, "div": 51,                                                  "unit": "rpm"               }, "name": "Target idle speed"},
+    {"id": "SUZUKI_VSS",          "path": "Movement",   "fmt": {"bix": 320, "len": 8,  "max": 255,                                                                                             "unit": "kilometersPerHour" }, "name": "Vehicle speed",                         "suggestedMetric": "speed"},
+    {"id": "SUZUKI_IMAP",         "path": "Engine",     "fmt": {"bix": 328, "len": 8,  "max": 255,                                                                                             "unit": "kilopascal"        }, "name": "Manifold absolute pressure",            "suggestedMetric": "absoluteBoostPressure"},
+    {"id": "SUZUKI_ECT",          "path": "Engine",     "fmt": {"bix": 336, "len": 8,  "max": 215,      "min": -40,                             "add": -40,                                    "unit": "celsius"           }, "name": "Engine coolant temperature",            "suggestedMetric": "engineCoolantTemperature"},
+    {"id": "SUZUKI_IAT_V2",       "path": "Engine",     "fmt": {"bix": 344, "len": 8,  "max": 215,      "min": -40,                             "add": -40,                                    "unit": "celsius"           }, "name": "Intake air temperature",                "suggestedMetric": "intakeAirTemperature"},
+    {"id": "SUZUKI_BARO_V2",      "path": "Engine",     "fmt": {"bix": 352, "len": 8,  "max": 255,                                                                                             "unit": "kilopascal"        }, "name": "Barometric pressure",                   "suggestedMetric": "barometricPressure"},
+    {"id": "SUZUKI_EVAP_DUTY",    "path": "Emissions",  "fmt": {"bix": 360, "len": 8,  "max": 100,                     "mul": 20,  "div": 51,                                                  "unit": "percent"           }, "name": "Evaporative purge duty cycle"},
+    {"id": "SUZUKI_VVT_DEV",      "path": "Engine",     "fmt": {"bix": 392, "len": 8,  "max": 44.82,    "min": -45.18, "mul": 6,   "div": 17,   "add": -45.18,                                 "unit": "degrees"           }, "name": "Variable valve timing angle deviation", "description": "Target valve timing advance minus actual valve timing advance, in crankshaft degrees."},
+    {"id": "SUZUKI_IAC_THR",      "path": "Engine",     "fmt": {"bix": 464, "len": 8,  "max": 100,                     "mul": 20,  "div": 51,                                                  "unit": "percent"           }, "name": "Idle air control throttle opening",     "description": "Throttle opening used for idle air control; 100% represents maximum idle airflow."},
+    {"id": "SUZUKI_THR_1_V",      "path": "Engine",     "fmt": {"bix": 472, "len": 8,  "max": 5,                                   "div": 51,                                                  "unit": "volts"             }, "name": "Throttle position sensor 1 voltage"},
+    {"id": "SUZUKI_THR_2_V",      "path": "Engine",     "fmt": {"bix": 480, "len": 8,  "max": 5,                                   "div": 51,                                                  "unit": "volts"             }, "name": "Throttle position sensor 2 voltage"},
+    {"id": "SUZUKI_ACCEL_1_V",    "path": "Engine",     "fmt": {"bix": 488, "len": 8,  "max": 5,                                   "div": 51,                                                  "unit": "volts"             }, "name": "Accelerator pedal sensor 1 voltage"},
+    {"id": "SUZUKI_ACCEL_2_V",    "path": "Engine",     "fmt": {"bix": 496, "len": 8,  "max": 5,                                   "div": 51,                                                  "unit": "volts"             }, "name": "Accelerator pedal sensor 2 voltage"},
+    {"id": "SUZUKI_ACCEL_POS",    "path": "Engine",     "fmt": {"bix": 504, "len": 8,  "max": 100,                     "mul": 20,  "div": 51,                                                  "unit": "percent"           }, "name": "Accelerator pedal position"},
+    {"id": "SUZUKI_THR_POS",      "path": "Engine",     "fmt": {"bix": 512, "len": 8,  "max": 100,                     "mul": 20,  "div": 51,                                                  "unit": "percent"           }, "name": "Throttle position",                     "suggestedMetric": "throttlePosition"},
+    {"id": "SUZUKI_THR_TGT",      "path": "Engine",     "fmt": {"bix": 520, "len": 8,  "max": 100,                     "mul": 20,  "div": 51,                                                  "unit": "percent"           }, "name": "Target throttle position"},
+    {"id": "SUZUKI_O2S11_V",      "path": "Emissions",  "fmt": {"bix": 592, "len": 8,  "max": 1.275,                               "div": 200,                                                 "unit": "volts"             }, "name": "Oxygen sensor bank 1 sensor 1 voltage"},
+    {"id": "SUZUKI_O2S12_V",      "path": "Emissions",  "fmt": {"bix": 600, "len": 8,  "max": 1.275,                               "div": 200,                                                 "unit": "volts"             }, "name": "Oxygen sensor bank 1 sensor 2 voltage"},
+    {"id": "SUZUKI_BATT_V",       "path": "Battery",    "fmt": {"bix": 776, "len": 16, "max": 65.535,                              "div": 1000,                                                "unit": "volts"             }, "name": "Battery voltage",                       "suggestedMetric": "starterBatteryVoltage"},
+    {"id": "SUZUKI_ECM_FLI",      "path": "Fuel",       "fmt": {"bix": 792, "len": 8,  "max": 100,                     "mul": 100, "div": 255,                                                 "unit": "percent"           }, "name": "Fuel tank level",                       "suggestedMetric": "fuelTankLevel"},
+    {"id": "SUZUKI_FLI",          "path": "Fuel",       "fmt": {"bix": 792, "len": 8,  "max": 100,                     "mul": 20,  "div": 51,                                  "nullmax": 100, "unit": "percent"           }, "name": "Fuel tank level",                       "suggestedMetric": "fuelTankLevel",                                                                                               "description": "Approximate fuel level relative to the sensor range; a physically full tank need not correspond to 100%. The ECM also uses raw 255 as a fallback code."},
+    {"id": "SUZUKI_AC_P",         "path": "Climate",    "fmt": {"bix": 800, "len": 8,  "max": 8200,     "min": -40,    "mul": 40,               "add": -2000,  "nullmin": -40,                 "unit": "kilopascal"        }, "name": "A/C refrigerant absolute pressure",     "description": "Absolute refrigerant pressure calculated by the ECM. Raw codes below 50 are outside the pressure signal domain."},
+    {"id": "SUZUKI_GEN_V_TGT",    "path": "Electrical", "fmt": {"bix": 960, "len": 8,  "max": 25.5,                                "div": 10,                                                  "unit": "volts"             }, "name": "Commanded generator regulated voltage", "description": "ECM-commanded generator regulated voltage."},
     {"id": "SUZUKI_FUEL_SYS_STS", "path": "Fuel", "name": "Fuel system status", "description": "Air-fuel ratio feedback control status. Closed loop uses oxygen sensor feedback; open loop may result from warm-up, operating conditions or a fault. Not reported when the engine is stopped.", "fmt": {"bix": 120, "len": 8, "map": {
           "0":  { "description": "NOT_REPORTED",                 "value": "NOT_REPORTED" },
           "1":  { "description": "OPEN_LOOP",                    "value": "OPEN_LOOP" },
@@ -2099,7 +2290,8 @@
     {"id": "SUZUKI_BATTERY_VOLTAGE_7E0_V2",       "path": "Battery",  "fmt": {"bix": 192, "len": 16, "max": 65.535,                           "div": 1000,              "unit": "volts"             }, "name": "Battery voltage"},
     {"id": "SUZUKI_BATTERY_VOLTAGE_V2",           "path": "Battery",  "fmt": {"bix": 200, "len": 16, "max": 65.535,                           "div": 1000,              "unit": "volts"             }, "name": "Battery voltage"},
     {"id": "SUZUKI_BATTERY_VOLTAGE",              "path": "Battery",  "fmt": {"bix": 208, "len": 16, "max": 65.535,                                                     "unit": "volts"             }, "name": "Battery voltage"},
-    {"id": "SUZUKI_EOT",                          "path": "Engine",   "fmt": {"bix": 224, "len": 8,  "max": 215,                                            "add": -40, "unit": "celsius"           }, "name": "Engine oil temperature",            "suggestedMetric": "engineOilTemperature"}
+    {"id": "SUZUKI_EOT",                          "path": "Engine",   "fmt": {"bix": 224, "len": 8,  "max": 215,                                            "add": -40, "unit": "celsius"           }, "name": "Engine oil temperature",            "suggestedMetric": "engineOilTemperature"},
+    {"id": "SUZUKI_EOT_V3",                       "path": "Engine",   "fmt": {"bix": 304, "len": 8,  "max": 215,      "min": -40,                           "add": -40, "unit": "celsius"           }, "name": "Engine oil temperature",            "suggestedMetric": "engineOilTemperature"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"21": "03"}, "freq": 1,
   "signals": [
@@ -2285,7 +2477,11 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"21": "38"}, "freq": 1,
   "signals": [
-    {"id": "SUZUKI_DPF_ACCUMULATION", "path": "Engine", "fmt": {"bix": 72, "len": 8, "max": 100, "mul": 2, "unit": "percent" }, "name": "Diesel particulate filter accumulation level"}
+    {"id": "SUZUKI_CAT_DP",           "path": "Engine", "fmt": {"bix": 40,  "len": 16, "max": 32.76,  "min": -32.768,           "div": 1000, "add": -32.768, "unit": "kilopascal" }, "name": "Catalyst differential pressure"},
+    {"id": "SUZUKI_DP_CORR",          "path": "Engine", "fmt": {"bix": 56,  "len": 16, "max": 327.67, "min": -327.68,           "div": 100,  "add": -327.68, "unit": "kilopascal" }, "name": "Differential pressure correction"},
+    {"id": "SUZUKI_DPF_ACCUMULATION", "path": "Engine", "fmt": {"bix": 72,  "len": 8,  "max": 100,                    "mul": 2,                              "unit": "percent"    }, "name": "Diesel particulate filter accumulation level"},
+    {"id": "SUZUKI_EXH_ADJ",          "path": "Engine", "fmt": {"bix": 96,  "len": 16, "max": 327.67, "min": -327.68,           "div": 100,  "add": -327.68, "unit": "scalar"     }, "name": "Exhaust fuel addition feedback"},
+    {"id": "SUZUKI_PM_STATE",         "path": "Engine", "fmt": {"bix": 112, "len": 8,  "max": 255,                                                           "unit": "scalar"     }, "name": "Regeneration state"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"21": "39"}, "freq": 0.25,
   "signals": [
@@ -2315,6 +2511,23 @@
     {"id": "SUZUKI_INJ_VOL_CYL_1", "path": "Engine", "fmt": {           "len": 16, "max": 0.002,                          "div": 32000000,             "unit": "liters"       }, "name": "Injection volume per 10 injections, cylinder 1"},
     {"id": "SUZUKI_INJ_DUR_CYL_1", "path": "Engine", "fmt": {"bix": 16, "len": 16, "max": 65.535,                         "div": 1000,                 "unit": "milliseconds" }, "name": "Injection duration for cylinder 1"},
     {"id": "SUZUKI_TOT_FT_1",      "path": "Engine", "fmt": {"bix": 32, "len": 8,  "max": 49.6,   "min": -50, "mul": 100, "div": 256,      "add": -50, "unit": "percent"      }, "name": "Total fuel trim, bank 1"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "fcm1": true, "dbg": true, "cmd": {"21": "3D"}, "freq": 1,
+  "signals": [
+    {"id": "SUZUKI_PILOT1_DUR",   "path": "Engine", "fmt": {            "len": 16, "max": 65.535,                        "div": 1000,              "unit": "milliseconds" }, "name": "Pilot 1 injection duration"},
+    {"id": "SUZUKI_PILOT2_DUR",   "path": "Engine", "fmt": {"bix": 16,  "len": 16, "max": 65.535,                        "div": 1000,              "unit": "milliseconds" }, "name": "Pilot 2 injection duration"},
+    {"id": "SUZUKI_MAIN_DUR",     "path": "Engine", "fmt": {"bix": 32,  "len": 16, "max": 65.535,                        "div": 1000,              "unit": "milliseconds" }, "name": "Main injection duration"},
+    {"id": "SUZUKI_AFTER_DUR",    "path": "Engine", "fmt": {"bix": 48,  "len": 16, "max": 65.535,                        "div": 1000,              "unit": "milliseconds" }, "name": "After injection duration"},
+    {"id": "SUZUKI_PILOT1_ANGLE", "path": "Engine", "fmt": {"bix": 64,  "len": 16, "max": 301,    "min": -210,           "div": 128,  "add": -210, "unit": "degrees"      }, "name": "Pilot 1 injection timing, crank angle"},
+    {"id": "SUZUKI_PILOT2_ANGLE", "path": "Engine", "fmt": {"bix": 80,  "len": 16, "max": 301,    "min": -210,           "div": 128,  "add": -210, "unit": "degrees"      }, "name": "Pilot 2 injection timing, crank angle"},
+    {"id": "SUZUKI_AFTER_ANGLE",  "path": "Engine", "fmt": {"bix": 96,  "len": 16, "max": 301,    "min": -210,           "div": 128,  "add": -210, "unit": "degrees"      }, "name": "After injection timing, crank angle"},
+    {"id": "SUZUKI_CYL1_ADJ",     "path": "Engine", "fmt": {"bix": 120, "len": 8,  "max": 9.9,    "min": -10,  "mul": 5, "div": 64,   "add": -10,  "unit": "unknown"      }, "name": "Injection feedback, cylinder 1"},
+    {"id": "SUZUKI_CYL2_ADJ",     "path": "Engine", "fmt": {"bix": 128, "len": 8,  "max": 9.9,    "min": -10,  "mul": 5, "div": 64,   "add": -10,  "unit": "unknown"      }, "name": "Injection feedback, cylinder 2"},
+    {"id": "SUZUKI_CYL3_ADJ",     "path": "Engine", "fmt": {"bix": 136, "len": 8,  "max": 9.9,    "min": -10,  "mul": 5, "div": 64,   "add": -10,  "unit": "unknown"      }, "name": "Injection feedback, cylinder 3"},
+    {"id": "SUZUKI_CYL4_ADJ",     "path": "Engine", "fmt": {"bix": 144, "len": 8,  "max": 9.9,    "min": -10,  "mul": 5, "div": 64,   "add": -10,  "unit": "unknown"      }, "name": "Injection feedback, cylinder 4"},
+    {"id": "SUZUKI_INJ_VOL_7E0",  "path": "Engine", "fmt": {"bix": 152, "len": 16, "max": 1279,                "mul": 5, "div": 256,               "unit": "unknown"      }, "name": "Injection volume"},
+    {"id": "SUZUKI_PRE_DUR",      "path": "Engine", "fmt": {"bix": 272, "len": 16, "max": 65.535,                        "div": 1000,              "unit": "milliseconds" }, "name": "Pre injection duration"},
+    {"id": "SUZUKI_PRE_ANGLE",    "path": "Engine", "fmt": {"bix": 288, "len": 16, "max": 301,    "min": -210,           "div": 128,  "add": -210, "unit": "degrees"      }, "name": "Pre injection timing, crank angle"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"21": "3E"}, "freq": 5,
   "signals": [
@@ -2522,7 +2735,7 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"21": "E4"}, "freq": 1,
   "signals": [
-    {"id": "SUZUKI_INJ_PW_V2", "path": "Engine", "fmt": { "len": 8, "max": 32.6, "mul": 163, "div": 1275, "unit": "milliseconds" }, "name": "Injector pulse width"}
+    {"id": "SUZUKI_INJ_PW", "path": "Engine", "fmt": { "len": 8, "max": 32.6, "mul": 163, "div": 1275, "unit": "milliseconds" }, "name": "Injector pulse width"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"21": "E6"}, "freq": 1,
   "signals": [
@@ -2911,6 +3124,7 @@
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"21": "82"}, "freq": 5,
   "signals": [
     {"id": "SUZUKI_ATF_T_V_10_7E1", "path": "Transmission", "fmt": {           "len": 16, "max": 215.996, "min": -40, "div": 256, "add": -40, "unit": "celsius" }, "name": "Transmission fluid temperature, variant 10"},
+    {"id": "SUZUKI_ATF_T_7E1",      "path": "Transmission", "fmt": {           "len": 16, "max": 215,     "min": -40, "div": 256, "add": -40, "unit": "celsius" }, "name": "Transmission fluid temperature",             "suggestedMetric": "transmissionFluidTemperature"},
     {"id": "SUZUKI_ATF_T_V_11",     "path": "Transmission", "fmt": {"bix": 16, "len": 16, "max": 215.996, "min": -40, "div": 256, "add": -40, "unit": "celsius" }, "name": "Transmission fluid temperature, variant 11"}
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"21": "D9"}, "freq": 5,
@@ -2956,6 +3170,11 @@
     {"id": "SUZUKI_B",                  "path": "Engine",   "fmt": {"bix": 152, "len": 16, "max": 65.53,                        "div": 1000,             "unit": "volts"             }, "name": "+B"},
     {"id": "SUZUKI_ST_CHG_ALL_BAT",     "path": "Battery",  "fmt": {"bix": 168, "len": 8,  "max": 100,               "mul": 20, "div": 51,               "unit": "percent"           }, "name": "State of charge, all bat"}
   ]},
+{ "hdr": "7E2", "rax": "7EA", "fcm1": true, "dbg": true, "cmd": {"21": "20"}, "freq": 1,
+  "signals": [
+    {"id": "SUZUKI_AAT_XA40", "path": "Battery", "fmt": {"bix": 24,  "len": 8, "max": 215, "min": -40,                         "add": -40, "unit": "celsius" }, "name": "Ambient temperature"},
+    {"id": "SUZUKI_SOC_XA40", "path": "Battery", "fmt": {"bix": 168, "len": 8, "max": 100,             "mul": 100, "div": 255,             "unit": "percent" }, "name": "Hybrid battery state of charge", "suggestedMetric": "stateOfCharge"}
+  ]},
 { "hdr": "7E2", "rax": "7EA", "dbg": true, "cmd": {"21": "21"}, "freq": 1,
   "signals": [
     {"id": "SUZUKI_CCS_VEH_SPD",      "path": "Engine", "fmt": {           "len": 8, "max": 255, "unit": "kilometersPerHour" }, "name": "Cruise control vehicle speed"},
@@ -2975,6 +3194,15 @@
     {"id": "SUZUKI_AUXILIARY_BAT_T",       "path": "Battery",      "fmt": {"bix": 32, "len": 8,  "max": 215,    "min": -40,                                   "add": -40, "unit": "scalar" }, "name": "Auxiliary battery temperature"},
     {"id": "SUZUKI_ENG_REV_SENS",          "path": "Engine",       "fmt": {"bix": 40, "len": 16, "max": 16383,                                   "div": 4,                "unit": "rpm"    }, "name": "Engine rev, sensor"},
     {"id": "SUZUKI_P_POS_SW_TERMINAL",     "path": "Engine",       "fmt": {"bix": 56, "len": 8,  "max": 79.99,              "mul": 0.3137207031,                          "unit": "volts"  }, "name": "Park position switch terminal voltage"}
+  ]},
+{ "hdr": "7E2", "rax": "7EA", "dbg": true, "cmd": {"21": "4B"}, "freq": 1,
+  "signals": [
+    {"id": "SUZUKI_COOLING_FAN_1", "path": "Engine", "fmt": {          "len": 8, "max": 127, "div": 2, "unit": "percent" }, "name": "Cooling fan 1 duty cycle"},
+    {"id": "SUZUKI_COOLING_FAN_2", "path": "Engine", "fmt": {"bix": 8, "len": 8, "max": 127, "div": 2, "unit": "percent" }, "name": "Cooling fan 2 duty cycle"}
+  ]},
+{ "hdr": "7E2", "rax": "7EA", "fcm1": true, "dbg": true, "cmd": {"21": "51"}, "freq": 1,
+  "signals": [
+    {"id": "SUZUKI_HVBAT_I_XA40", "path": "Battery", "fmt": { "len": 16, "max": 327.67, "min": -327.68, "div": 100, "add": -327.68, "unit": "amps" }, "name": "Hybrid battery current", "suggestedMetric": "tractionBatteryCurrent"}
   ]},
 { "hdr": "7E2", "rax": "7EA", "dbg": true, "cmd": {"21": "61"}, "freq": 5,
   "signals": [
@@ -3098,6 +3326,11 @@
     {"id": "SUZUKI_BAT_BLOCK_V_V16",     "path": "Battery",       "fmt": {"bix": 240, "len": 16, "max": 6553,                                   "div": 10,                  "unit": "volts"  }, "name": "Battery block 16 voltage"},
     {"id": "SUZUKI_BAT_BLOCK_V_V17",     "path": "Battery",       "fmt": {"bix": 256, "len": 16, "max": 79.99,             "mul": 7999,         "div": 6553500,             "unit": "volts"  }, "name": "Battery block 17 voltage"}
   ]},
+{ "hdr": "7E2", "rax": "7EA", "dbg": true, "cmd": {"21": "86"}, "freq": 0.25,
+  "signals": [
+    {"id": "SUZUKI_MOTOR_T_XA40", "path": "Engine", "fmt": {           "len": 8,  "max": 215,   "min": -40,    "add": -40,    "unit": "celsius" }, "name": "Motor temperature 1"},
+    {"id": "SUZUKI_MG2_RPM_XA40", "path": "Engine", "fmt": {"bix": 24, "len": 16, "max": 32767, "min": -32768, "add": -32768, "unit": "rpm"     }, "name": "Motor generator 2 speed"}
+  ]},
 { "hdr": "7E2", "rax": "7EA", "dbg": true, "cmd": {"21": "87"}, "freq": 1,
   "signals": [
     {"id": "SUZUKI_HVBAT_IAT",         "path": "Battery", "fmt": {           "len": 16, "max": 205,   "min": -50, "mul": 0.0039047837,               "add": -50, "unit": "celsius" }, "name": "High voltage battery intake air temperature"},
@@ -3111,7 +3344,7 @@
   ]},
 { "hdr": "7E2", "rax": "7EA", "dbg": true, "cmd": {"21": "8A"}, "freq": 1,
   "signals": [
-    {"id": "SUZUKI_POWER_RESOURCE_IB", "path": "Engine", "fmt": { "len": 16, "max": 655022, "min": -327, "mul": 10, "add": -327.68, "unit": "milliamps" }, "name": "Power resource IB"}
+    {"id": "SUZUKI_POWER_RESOURCE_IB", "path": "Engine", "fmt": { "len": 16, "max": 327.67, "min": -327.68, "div": 100, "add": -327.68, "unit": "amps" }, "name": "Power resource current", "suggestedMetric": "tractionBatteryCurrent"}
   ]},
 { "hdr": "7E2", "rax": "7EA", "dbg": true, "cmd": {"21": "8E"}, "freq": 1,
   "signals": [
@@ -3121,16 +3354,23 @@
   ]},
 { "hdr": "7E2", "rax": "7EA", "dbg": true, "cmd": {"21": "92"}, "freq": 1,
   "signals": [
-    {"id": "SUZUKI_BAT_BLOCK_MIN_V",          "path": "Battery", "fmt": {            "len": 16, "max": 79.99, "mul": 0.0012205692,           "unit": "volts"  }, "name": "Battery block, minimum voltage"},
-    {"id": "SUZUKI_BAT_BLOCK_NUMBER_MIN_V",   "path": "Battery", "fmt": {"bix": 16,  "len": 8,  "max": 256,                        "add": 1, "unit": "scalar" }, "name": "Battery block number with, minimum voltage"},
-    {"id": "SUZUKI_HVBAT_WEAKEST_BLOCK",      "path": "Battery", "fmt": {"bix": 16,  "len": 8,  "max": 255,                                  "unit": "scalar" }, "name": "HV battery weakest block"},
-    {"id": "SUZUKI_BAT_BLOCK_MAX_V",          "path": "Battery", "fmt": {"bix": 24,  "len": 16, "max": 79.99, "mul": 0.0012205692,           "unit": "volts"  }, "name": "Battery block, maximum voltage"},
-    {"id": "SUZUKI_BAT_BLOCK_NUMBER_MAX_V",   "path": "Battery", "fmt": {"bix": 40,  "len": 8,  "max": 256,                        "add": 1, "unit": "scalar" }, "name": "Battery block number with, maximum voltage"},
-    {"id": "SUZUKI_NUM_BAT_BLOCKS",           "path": "Battery", "fmt": {"bix": 48,  "len": 8,  "max": 255,                                  "unit": "scalar" }, "name": "Number of battery blocks"},
-    {"id": "SUZUKI_ACCUMULATED_TIME_BAT",     "path": "Battery", "fmt": {"bix": 56,  "len": 16, "max": 65535,                                "unit": "scalar" }, "name": "Accumulated time of battery low"},
-    {"id": "SUZUKI_ACCUMULATED_TIME_DC",      "path": "Engine",  "fmt": {"bix": 72,  "len": 16, "max": 65535,                                "unit": "scalar" }, "name": "Accumulated time of DC inhibit"},
-    {"id": "SUZUKI_ACCUMULATED_TIME_BAT_TOO", "path": "Battery", "fmt": {"bix": 88,  "len": 16, "max": 65535,                                "unit": "scalar" }, "name": "Accumulated time of battery too high"},
-    {"id": "SUZUKI_ACCUMULATED_TIME_HOT_T",   "path": "Engine",  "fmt": {"bix": 104, "len": 16, "max": 65535,                                "unit": "scalar" }, "name": "Accumulated time of hot temperature"}
+    {"id": "SUZUKI_BAT_BLOCK_MIN_V",          "path": "Battery",       "fmt": {            "len": 16, "max": 79.99, "mul": 0.0012205692,                         "unit": "volts"  }, "name": "Battery block, minimum voltage"},
+    {"id": "SUZUKI_HVBAT_BLOCK_V_MIN_G3",     "path": "Battery.Cells", "fmt": {            "len": 16, "max": 79.99, "mul": 79.99,        "div": 65535,           "unit": "volts"  }, "name": "HV battery block voltage, minimum"},
+    {"id": "SUZUKI_BAT_BLOCK_NUMBER_MIN_V",   "path": "Battery",       "fmt": {"bix": 16,  "len": 8,  "max": 256,                                      "add": 1, "unit": "scalar" }, "name": "Battery block number with, minimum voltage"},
+    {"id": "SUZUKI_HVBAT_WEAKEST_BLOCK",      "path": "Battery",       "fmt": {"bix": 16,  "len": 8,  "max": 255,                                                "unit": "scalar" }, "name": "HV battery weakest block"},
+    {"id": "SUZUKI_BAT_BLOCK_MAX_V",          "path": "Battery",       "fmt": {"bix": 24,  "len": 16, "max": 79.99, "mul": 0.0012205692,                         "unit": "volts"  }, "name": "Battery block, maximum voltage"},
+    {"id": "SUZUKI_HVBAT_BLOCK_V_MAX_G3",     "path": "Battery.Cells", "fmt": {"bix": 24,  "len": 16, "max": 79.99, "mul": 79.99,        "div": 65535,           "unit": "volts"  }, "name": "HV battery block voltage, maximum"},
+    {"id": "SUZUKI_BAT_BLOCK_NUMBER_MAX_V",   "path": "Battery",       "fmt": {"bix": 40,  "len": 8,  "max": 256,                                      "add": 1, "unit": "scalar" }, "name": "Battery block number with, maximum voltage"},
+    {"id": "SUZUKI_HVBAT_STRONGEST_BLOCK",    "path": "Battery",       "fmt": {"bix": 40,  "len": 8,  "max": 255,                                                "unit": "scalar" }, "name": "HV battery strongest block"},
+    {"id": "SUZUKI_NUM_BAT_BLOCKS",           "path": "Battery",       "fmt": {"bix": 48,  "len": 8,  "max": 255,                                                "unit": "scalar" }, "name": "Number of battery blocks"},
+    {"id": "SUZUKI_ACCUMULATED_TIME_BAT",     "path": "Battery",       "fmt": {"bix": 56,  "len": 16, "max": 65535,                                              "unit": "scalar" }, "name": "Accumulated time of battery low"},
+    {"id": "SUZUKI_ACCUMULATED_TIME_DC",      "path": "Engine",        "fmt": {"bix": 72,  "len": 16, "max": 65535,                                              "unit": "scalar" }, "name": "Accumulated time of DC inhibit"},
+    {"id": "SUZUKI_ACCUMULATED_TIME_BAT_TOO", "path": "Battery",       "fmt": {"bix": 88,  "len": 16, "max": 65535,                                              "unit": "scalar" }, "name": "Accumulated time of battery too high"},
+    {"id": "SUZUKI_ACCUMULATED_TIME_HOT_T",   "path": "Engine",        "fmt": {"bix": 104, "len": 16, "max": 65535,                                              "unit": "scalar" }, "name": "Accumulated time of hot temperature"}
+  ]},
+{ "hdr": "7E2", "rax": "7EA", "dbg": true, "cmd": {"21": "94"}, "freq": 5,
+  "signals": [
+    {"id": "SUZUKI_MG1_T_XA40", "path": "Engine", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Motor generator 1 temperature"}
   ]},
 { "hdr": "7E2", "rax": "7EA", "dbg": true, "cmd": {"21": "95"}, "freq": 1,
   "signals": [
@@ -3166,18 +3406,26 @@
     {"id": "SUZUKI_INTERNAL_RES_R16",    "path": "Engine",        "fmt": {"bix": 120, "len": 8, "max": 0.255, "div": 1000, "unit": "ohms"      }, "name": "Internal resistance R16"},
     {"id": "SUZUKI_INTERNAL_RES_R17",    "path": "Engine",        "fmt": {"bix": 128, "len": 8, "max": 0.255, "div": 1000, "unit": "ohms"      }, "name": "Internal resistance R17"}
   ]},
+{ "hdr": "7E2", "rax": "7EA", "dbg": true, "cmd": {"21": "96"}, "freq": 5,
+  "signals": [
+    {"id": "SUZUKI_REAR_INV_T",     "path": "Engine", "fmt": {           "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Rear inverter temperature"},
+    {"id": "SUZUKI_REAR_INV_T_MAX", "path": "Engine", "fmt": {"bix": 16, "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Rear inverter temperature, maximum"}
+  ]},
 { "hdr": "7E2", "rax": "7EA", "dbg": true, "cmd": {"21": "98"}, "freq": 1,
   "signals": [
-    {"id": "SUZUKI_BATT_PACK_CURRENT",     "path": "Engine",  "fmt": {           "len": 16, "max": 327670, "min": -327680, "mul": 10,             "add": -327680, "unit": "milliamps" }, "name": "Battery pack current"},
-    {"id": "SUZUKI_HVBAT_I_G3",            "path": "Battery", "fmt": {           "len": 16, "max": 327.67, "min": -327.68,            "div": 100, "add": -327.68, "unit": "amps"      }, "name": "HV battery current",                         "suggestedMetric": "tractionBatteryCurrent"},
-    {"id": "SUZUKI_HVBAT_CHG_CTRL_KW",     "path": "Battery", "fmt": {"bix": 16, "len": 8,  "max": 63.5,   "min": -64,                "div": 2,   "add": -64,     "unit": "scalar"    }, "name": "High voltage battery charge control, kw"},
-    {"id": "SUZUKI_HVBAT_DISCHARGE_LIMIT", "path": "Battery", "fmt": {"bix": 16, "len": 8,  "max": 63.5,   "min": -64,                "div": 2,   "add": -64,     "unit": "kilowatts" }, "name": "HV battery discharge power limit"},
-    {"id": "SUZUKI_HVBAT_DCHG_CTRL_KW",    "path": "Battery", "fmt": {"bix": 24, "len": 8,  "max": 63.5,   "min": -64,                "div": 2,   "add": -64,     "unit": "scalar"    }, "name": "High voltage battery discharge control, kw"},
-    {"id": "SUZUKI_HVBAT_CHARGE_LIMIT",    "path": "Battery", "fmt": {"bix": 24, "len": 8,  "max": 63.5,   "min": -64,                "div": 2,   "add": -64,     "unit": "kilowatts" }, "name": "HV battery charge power limit"},
-    {"id": "SUZUKI_DELTA_SOC",             "path": "Battery", "fmt": {"bix": 32, "len": 8,  "max": 127,                               "div": 2,                   "unit": "percent"   }, "name": "Delta SOC"},
-    {"id": "SUZUKI_SOC_AFTER_IG_ON",       "path": "Battery", "fmt": {"bix": 40, "len": 8,  "max": 127,                               "div": 2,                   "unit": "percent"   }, "name": "SOC at ignition on"},
-    {"id": "SUZUKI_SOC_MAX",               "path": "Battery", "fmt": {"bix": 48, "len": 8,  "max": 127,                               "div": 2,                   "unit": "percent"   }, "name": "SOC max"},
-    {"id": "SUZUKI_SOC_MIN",               "path": "Battery", "fmt": {"bix": 56, "len": 8,  "max": 127,                               "div": 2,                   "unit": "percent"   }, "name": "SOC min"}
+    {"id": "SUZUKI_BATT_PACK_CURRENT",     "path": "Engine",  "fmt": {           "len": 16, "max": 327670, "min": -327680, "mul": 10,             "add": -327680,               "unit": "milliamps" }, "name": "Battery pack current"},
+    {"id": "SUZUKI_HVBAT_I_G3",            "path": "Battery", "fmt": {           "len": 16, "max": 327.67, "min": -327.68,            "div": 100, "add": -327.68,               "unit": "amps"      }, "name": "HV battery current",                         "suggestedMetric": "tractionBatteryCurrent"},
+    {"id": "SUZUKI_HVBAT_CHG_CTRL_KW",     "path": "Battery", "fmt": {"bix": 16, "len": 8,  "max": 63.5,   "min": -64,                "div": 2,   "add": -64,                   "unit": "scalar"    }, "name": "High voltage battery charge control, kw"},
+    {"id": "SUZUKI_HVBAT_DISCHARGE_LIMIT", "path": "Battery", "fmt": {"bix": 16, "len": 8,  "max": 63.5,   "min": -64,                "div": 2,   "add": -64,                   "unit": "kilowatts" }, "name": "HV battery discharge power limit"},
+    {"id": "SUZUKI_HVBAT_DCHG_CTRL_KW",    "path": "Battery", "fmt": {"bix": 24, "len": 8,  "max": 63.5,   "min": -64,                "div": 2,   "add": -64,                   "unit": "scalar"    }, "name": "High voltage battery discharge control, kw"},
+    {"id": "SUZUKI_HVBAT_CHARGE_LIMIT",    "path": "Battery", "fmt": {"bix": 24, "len": 8,  "max": 63.5,   "min": -64,                "div": 2,   "add": -64,                   "unit": "kilowatts" }, "name": "HV battery charge power limit"},
+    {"id": "SUZUKI_DELTA_SOC",             "path": "Battery", "fmt": {"bix": 32, "len": 8,  "max": 127,                               "div": 2,                                 "unit": "percent"   }, "name": "Delta SOC"},
+    {"id": "SUZUKI_SOC_AFTER_IG_ON",       "path": "Battery", "fmt": {"bix": 40, "len": 8,  "max": 127,                               "div": 2,                                 "unit": "percent"   }, "name": "SOC at ignition on"},
+    {"id": "SUZUKI_HVBAT_SOC_IG_ON_G3",    "path": "Battery", "fmt": {"bix": 40, "len": 8,  "max": 100,                               "div": 2,                   "nullmin": 0, "unit": "percent"   }, "name": "HV battery charge at ignition on"},
+    {"id": "SUZUKI_SOC_MAX",               "path": "Battery", "fmt": {"bix": 48, "len": 8,  "max": 127,                               "div": 2,                                 "unit": "percent"   }, "name": "SOC max"},
+    {"id": "SUZUKI_HVBAT_SOC_MAX_G3",      "path": "Battery", "fmt": {"bix": 48, "len": 8,  "max": 100,                               "div": 2,                   "nullmin": 0, "unit": "percent"   }, "name": "HV battery charge, maximum"},
+    {"id": "SUZUKI_SOC_MIN",               "path": "Battery", "fmt": {"bix": 56, "len": 8,  "max": 127,                               "div": 2,                                 "unit": "percent"   }, "name": "SOC min"},
+    {"id": "SUZUKI_HVBAT_SOC_MIN_G3",      "path": "Battery", "fmt": {"bix": 56, "len": 8,  "max": 100,                               "div": 2,                   "nullmin": 0, "unit": "percent"   }, "name": "HV battery charge, minimum"}
   ]},
 { "hdr": "7E2", "rax": "7EA", "dbg": true, "cmd": {"21": "9B"}, "freq": 1,
   "signals": [
@@ -3185,6 +3433,23 @@
     {"id": "SUZUKI_COOLING_FAN_MODE_1",           "path": "Engine",  "fmt": {"bix": 8,  "len": 8, "max": 255,                            "unit": "scalar" }, "name": "Cooling fan mode 1"},
     {"id": "SUZUKI_STANDBY_BLOWER_REQ",           "path": "Engine",  "fmt": {"bix": 16, "len": 1, "max": 1,                              "unit": "offon"  }, "name": "Standby blower request status"},
     {"id": "SUZUKI_SHORT_CIRCUIT_WAVE",           "path": "Engine",  "fmt": {"bix": 24, "len": 8, "max": 4.9799, "mul": 83, "div": 4250, "unit": "volts"  }, "name": "Short circuit wave highest value"}
+  ]},
+{ "hdr": "7E2", "rax": "7EA", "fcm1": true, "dbg": true, "cmd": {"21": "9C"}, "freq": 1,
+  "signals": [
+    {"id": "SUZUKI_CONV_T_MAX_XA40", "path": "Battery", "fmt": {"bix": 24, "len": 8,  "max": 215,   "min": -40,           "add": -40, "unit": "celsius" }, "name": "Converter temperature, maximum"},
+    {"id": "SUZUKI_HVBAT_V_XA40",    "path": "Battery", "fmt": {"bix": 56, "len": 16, "max": 32767,             "div": 2,             "unit": "volts"   }, "name": "Hybrid battery voltage"}
+  ]},
+{ "hdr": "7E2", "rax": "7EA", "dbg": true, "cmd": {"21": "A4"}, "freq": 0.25,
+  "signals": [
+    {"id": "SUZUKI_MG1_RPM_XA40", "path": "Engine", "fmt": {"bix": 24, "len": 16, "max": 32767, "min": -32768, "add": -32768, "unit": "rpm" }, "name": "Motor generator 1 speed"}
+  ]},
+{ "hdr": "7E2", "rax": "7EA", "dbg": true, "cmd": {"21": "B4"}, "freq": 5,
+  "signals": [
+    {"id": "SUZUKI_MG2_T_XA40", "path": "Engine", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Motor generator 2 temperature"}
+  ]},
+{ "hdr": "7E2", "rax": "7EA", "fcm1": true, "dbg": true, "cmd": {"21": "BC"}, "freq": 1,
+  "signals": [
+    {"id": "SUZUKI_INV_PUMP_RPM_XA40", "path": "Engine", "fmt": {"bix": 8, "len": 16, "max": 65535, "unit": "rpm" }, "name": "Inverter water pump speed"}
   ]},
 { "hdr": "7E2", "rax": "7EA", "dbg": true, "cmd": {"21": "C1"}, "freq": 1,
   "signals": [
@@ -3325,6 +3590,14 @@
   "signals": [
     {"id": "SUZUKI_NUM_CURRENT_CODE", "path": "Engine", "fmt": {          "len": 8, "max": 255, "unit": "scalar" }, "name": "Number of current code"},
     {"id": "SUZUKI_NUM_HISTORY_CODE", "path": "Engine", "fmt": {"bix": 8, "len": 8, "max": 255, "unit": "scalar" }, "name": "Number of history code"}
+  ]},
+{ "hdr": "7E2", "rax": "7EA", "fcm1": true, "dbg": true, "cmd": {"21": "E4"}, "freq": 0.25,
+  "signals": [
+    {"id": "SUZUKI_REAR_MOTOR_TQ", "path": "Engine", "fmt": { "len": 16, "max": 4095, "min": -4096, "div": 8, "add": -4096, "unit": "newtonMeters" }, "name": "Rear motor torque"}
+  ]},
+{ "hdr": "7E3", "rax": "7EB", "dbg": true, "cmd": {"21": "1F"}, "freq": 30,
+  "signals": [
+    {"id": "SUZUKI_ENG_ON_TIME", "path": "Engine", "fmt": { "len": 16, "max": 65535, "unit": "seconds" }, "name": "Engine on time since power up"}
   ]},
 { "hdr": "7E3", "rax": "7EB", "dbg": true, "cmd": {"21": "CE"}, "freq": 1,
   "signals": [
